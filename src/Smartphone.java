@@ -75,4 +75,30 @@ public class Smartphone {
         return true;
     }
 
+    public void restock(int amount){
+        if(amount<=0){
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        quantity+= amount;
+    }
+
+    public boolean isPremium(){
+        return price>=1000;
+    }
+
+    public double getTotalValue(){
+        return price*quantity;
+    }
+
+    @Override
+    public String toString() {
+        return "Smartphone{" +
+                "id=" + id +
+                ", model='" + model + '\'' +
+                ", price=" + price +
+                ", storageGB=" + storageGB +
+                ", quantity=" + quantity +
+                ", discounted=" + discounted +
+                '}';
+    }
 }
