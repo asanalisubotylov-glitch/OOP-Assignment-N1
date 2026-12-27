@@ -1,5 +1,4 @@
 
-
 public class PhoneShop {
     private Smartphone[] phones;
     private int count;
@@ -76,4 +75,57 @@ public class PhoneShop {
         for(int i=0; i<count; i++) sum+=phones[i].getPrice();
         return sum/count;
     }
+
+    public double totalValue(){
+        double sum=0;
+        for(int i=0; i<count; i++) sum+=phones[i].getTotalValue();
+        return sum;
+    }
+
+    public Smartphone[] getAvailable(){
+        int found=0;
+        for (int i=0; i<count; i++){
+            if (phones[i].isAvailable())found++;
+        }
+        Smartphone[] result=new Smartphone[found];
+        int k=0;
+        for(int i=0; i<count; i++){
+            if(phones[i].isAvailable()) result[k++]=phones[i];
+        }
+        return result;
+    }
+
+    public Smartphone[] getPremium(){
+        int found=0;
+        for(int i=0; i<count; i++){
+            if (phones[i].isPremium()) found++;
+        }
+        Smartphone[] result=new Smartphone[found];
+        int k=0;
+        for(int i=0; i<count; i++){
+            if(phones[i].isPremium()) result[k++]=phones[i];
+        }
+        return result;
+    }
+
+    public Smartphone mostExpensive(){
+        if(isEmpty()) return null;
+        Smartphone best=phones[0];
+        for(int i=0; i<count; i++){
+            if(phones[i].getPrice()>best.getPrice()) best=phones[i];
+        }
+        return best;
+    }
+
+    public void printAll(){
+        if(isEmpty()){
+            System.out.println("  (shop is empty)");
+            return;
+        }
+        for (int i=0; i<count; i++){
+            System.out.println("  "+phones[i]);
+        }
+    }
+
+
 }
