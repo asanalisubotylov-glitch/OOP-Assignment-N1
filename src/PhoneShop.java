@@ -126,6 +126,4 @@ public class PhoneShop {
             System.out.println("  "+phones[i]);
         }
     }
-
-
 }

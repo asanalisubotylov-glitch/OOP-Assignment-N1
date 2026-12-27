@@ -17,6 +17,10 @@ public class Main {
         Smartphone pixel=new Smartphone("Pixel 8", 700.0, 128);
         Smartphone galaxy=new Smartphone("Galaxy S24", 950.0, 128, 8);
         Smartphone redmi=new Smartphone("Redmi Note 13", 250.0, 64, 30);
+        System.out.println("Add iPhone: "+shop.add(iphone));
+        System.out.println("Add Pixel: "+shop.add(pixel));
+        System.out.println("Add Galaxy: "+shop.add(galaxy));
+        System.out.println("Add Redmi: "+shop.add(redmi));
         System.out.println("Add 5th phone (shop full): " + shop.add(new Smartphone("Nokia 3310", 40.0, 1,2)));
         System.out.println("\nAll smartphones");
         shop.printAll();
@@ -52,6 +56,13 @@ public class Main {
         System.out.println("iPhone total value: "+iphone.getTotalValue());
         galaxy.setPrice(899.99);
         System.out.println("Galaxy after setPrice: "+galaxy.getPrice());
+        galaxy.setModel("Galaxy S24 Ultra");
+        galaxy.setStorageGB(256);
+        galaxy.setQuantity(10);
+        System.out.println("Galaxy model: "+galaxy.getModel());
+        System.out.println("Galaxy storage: "+galaxy.getStorageGB() + " GB");
+        System.out.println("Galaxy quantity: "+galaxy.getQuantity());
+        System.out.println("iPhone discounted? "+iphone.isDiscounted());
 
         System.out.println("\nRemoving");
         System.out.println("Remove id 2 "+shop.remove(2));
@@ -67,7 +78,7 @@ public class Main {
         try{
             new Smartphone("  ", 100, 64);
         } catch(IllegalArgumentException e){
-            System.out.println("Rejected "+ e.getMessage());
+            System.out.println("Rejected: "+ e.getMessage());
         }
         try{
             redmi.applyDiscount(100);
