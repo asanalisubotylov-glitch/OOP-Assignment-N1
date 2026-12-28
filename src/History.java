@@ -1,4 +1,14 @@
-package PACKAGE_NAME;
+public class History {
+    private int count;
+    private String last = "empty";
 
-public class practiceSessions {
+    public void write(String message) {
+        last = message;
+        count++;
+    }
+
+    public int getCount() { return count; }
+    public String getLast() { return last; }
 }
+
+
